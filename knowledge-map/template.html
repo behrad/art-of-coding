@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Design 4 Knowledge Map</title>
+<style>
+{{FONTS}}
+:root{--paper:#fff;--sunk:#fafafa;--ink:#16181d;--soft:#52565e;--line:#e7e8eb;--line2:#c9ccd2;--accent:#b3402f;--accent-soft:#fbeae7;--bar:104px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 28px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 inter,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:poppins,sans-serif;font-weight:600;margin:0;text-wrap:balance}
+p,ul{margin:0;padding:0}ul{list-style:none}
+a{color:inherit;text-decoration-color:var(--line2);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--accent);text-decoration-color:currentColor}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.top{padding:88px 0 72px;display:grid;grid-template-columns:7fr 4fr;gap:64px;align-items:end}
+h1{font-size:clamp(38px,5.6vw,68px);line-height:1;letter-spacing:-.035em}
+.top p{color:var(--soft);max-width:44ch}
+
+.map{padding-bottom:88px}
+.maphead{display:flex;justify-content:space-between;align-items:baseline;gap:16px 32px;flex-wrap:wrap;margin-bottom:20px}
+.maphead h2,.paths h2{font-size:22px;letter-spacing:-.01em}
+.key{display:flex;gap:24px;font-size:14px;color:var(--soft)}
+.key span{display:flex;align-items:center;gap:8px}
+.dot,.ring{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle}
+.dot{background:var(--accent)}.ring{border:1.5px solid var(--line2);border-color:#a3a7af}
+.scroll{overflow-x:auto;position:relative}
+table{border-collapse:collapse;width:100%;min-width:900px}
+thead th{font:500 14px/1.3 inter,sans-serif;padding:0 4px 14px;text-align:center;width:8.4%}
+thead th:first-child{width:auto}
+thead a{text-decoration:none}
+tbody th{text-align:left;font-weight:400;padding:13px 16px 13px 0;position:sticky;left:0;background:var(--paper)}
+tbody th>a{font-weight:500;text-decoration:none;display:block;line-height:1.4}
+tbody th span{font-size:14px;color:var(--soft)}
+tbody tr{border-top:1px solid var(--line)}
+tbody tr:last-child{border-bottom:1px solid var(--line)}
+td{text-align:center;padding:0}
+tbody tr:hover>*{background:var(--sunk)}
+tbody tr:hover .ring{border-color:var(--ink)}
+
+.paths{padding-bottom:88px}
+.paths ul{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:20px}
+.paths li{border-top:2px solid var(--ink);padding-top:16px}
+.paths h3{font-size:16px;font-weight:500}
+.steps{margin:10px 0 8px;line-height:1.5}.steps span{color:var(--soft)}
+.paths li>p:last-child{font-size:14px;color:var(--soft)}
+
+.bar{position:sticky;top:0;z-index:2;background:var(--paper);border-block:1px solid var(--line)}
+.bar .wrap{height:var(--bar);display:grid;align-content:center;gap:10px}
+.nav,.filters{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.nav{gap:26px;font-size:15px}
+.nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+.nav a.on{border-color:var(--accent);font-weight:500}
+.nav a:first-child{color:var(--soft)}
+.tools{display:flex;gap:20px;align-items:center;min-width:0}
+.tools input{flex:0 1 270px;min-width:150px;height:38px;border:1px solid var(--line2);border-radius:6px;padding:0 12px;background:var(--paper);font-size:15px}
+.tools input::placeholder{color:var(--soft)}
+.filters{gap:4px;min-width:0;padding:3px}
+.filters button{border:0;background:none;border-radius:6px;padding:6px 11px;font-size:14px;color:var(--soft)}
+.filters button:hover{color:var(--ink);background:var(--sunk)}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+.count{margin-left:auto;font-size:14px;color:var(--soft);white-space:nowrap}
+
+.topic{scroll-margin-top:-29px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:72px;padding:72px 0;border-bottom:1px solid var(--line)}
+.stick{position:sticky;top:calc(var(--bar) + 36px)}
+.topic h2{font-size:32px;line-height:1.15;letter-spacing:-.025em}
+.stick p{margin-top:16px;color:var(--soft)}
+.stick .lessons{font-size:14px}
+.items{display:grid;gap:44px}
+.item{position:relative}
+.item:target::before{content:"";position:absolute;inset:-16px -20px;background:var(--accent-soft);border-radius:8px;z-index:-1;animation:fade 3s 1s forwards}
+@keyframes fade{to{opacity:0}}
+.meta{display:flex;gap:14px;font-size:14px;color:var(--soft)}
+.start{color:var(--accent);font-weight:500}
+.item h3{font-size:20px;line-height:1.35;font-weight:500;letter-spacing:-.01em;margin-top:2px}
+.by{font-size:15px;color:var(--soft);margin-top:2px}
+.learn{margin-top:10px;max-width:64ch}
+.learn li{padding-left:18px;position:relative}
+.learn li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--soft)}
+.pdf{margin-left:10px;padding:1px 7px;border-radius:4px;background:var(--accent-soft);color:#7c2c20;font-size:12px;font-weight:500;text-decoration:none}
+.pdf:hover{background:var(--accent);color:#fff}
+.more{font-size:14px;color:var(--soft);margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:13px;color:var(--soft)}
+.tags button{border:1px solid var(--line);background:none;border-radius:4px;padding:2px 8px;color:var(--soft)}
+.tags i{font-style:normal;padding:2px 4px}
+.tags button:hover{border-color:var(--ink);color:var(--ink)}
+.tags span{margin-left:8px}
+.also{margin-top:48px;padding:22px 24px;background:var(--sunk);border-radius:8px;font-size:15px}
+.also h3{font-size:15px;font-weight:500;margin-bottom:10px}
+.also ul{columns:2;column-gap:32px}
+.also li{break-inside:avoid;padding:4px 0;line-height:1.45}
+.also li span{color:var(--soft);font-size:13px;margin-left:4px}
+.empty{padding:96px 0;text-align:center;color:var(--soft)}
+.empty button{border:1px solid var(--line2);background:none;border-radius:6px;padding:8px 16px;margin-top:16px;color:var(--ink)}
+[hidden]{display:none!important}
+.filtered .also{display:none}
+footer{padding:40px 0 80px;font-size:14px;color:var(--soft)}
+
+@media(max-width:900px){
+  .wrap{padding:0 20px}
+  .top{grid-template-columns:minmax(0,1fr);gap:24px;padding:56px 0 48px}
+  .map,.paths{padding-bottom:56px}
+  .paths ul{grid-template-columns:1fr 1fr;gap:28px 24px}
+  .topic{grid-template-columns:minmax(0,1fr);gap:36px;padding:52px 0}
+  .stick{position:static}
+  .tools input{flex:0 0 150px}
+  .count{display:none}
+  .also ul{columns:1}
+}
+@media(max-width:900px){table{min-width:0}}
+@media(max-width:700px){
+  thead th{width:26px;padding:0 0 12px;vertical-align:bottom}
+  thead a{writing-mode:vertical-rl;transform:rotate(180deg)}
+  tbody th{font-size:14px;padding-right:10px}
+  tbody th span{font-size:13px}
+  .dot,.ring{width:12px;height:12px}
+  .tags span{margin-left:0;width:100%}
+}
+@media(max-width:520px){.paths ul{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar{display:none}.stick{position:static}.item{break-inside:avoid}.topic{padding:32px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>System Design 4 Knowledge Map</h1>
+    <p>{{COUNT}} books, case studies, articles and talks on system design, sorted by the question each one answers. Find the question your team has now, and read what is listed under it.</p>
+  </header>
+
+  <section class="map" id="map" aria-labelledby="map-h">
+    <div class="maphead">
+      <h2 id="map-h">Which book covers what</h2>
+      <p class="key"><span><i class="dot"></i>Main subject</span><span><i class="ring"></i>Also covers</span></p>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Books by topic">{{MAP}}</div>
+  </section>
+
+  <section class="paths" aria-labelledby="paths-h">
+    <h2 id="paths-h">Where to start</h2>
+    <ul>{{PATHS}}</ul>
+  </section>
+</div>
+
+<div class="bar"><div class="wrap">
+  <nav class="nav" aria-label="Topics"><a href="#map">Map</a>{{NAV}}</nav>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search, e.g. saga" aria-label="Search resources">
+    <div class="filters" role="group" aria-label="Filter by type"><button type="button" data-type="" aria-pressed="true">All</button>{{FILTERS}}</div>
+    <span class="count" role="status"></span>
+  </div>
+</div></div>
+
+<main class="wrap">
+  {{SECTIONS}}
+  <div class="empty" hidden><p>Nothing matches that search.</p><button type="button" id="reset">Show everything</button></div>
+</main>
+<footer class="wrap">Updated {{UPDATED}}. Some books and sites need an account or a purchase.</footer>
+
+<script>
+const $ = (s, r = document) => [...r.querySelectorAll(s)];
+const q = document.getElementById('q'), items = $('.item'), sections = $('.topic');
+const filters = $('.filters button'), nav = $('.nav a'), count = document.querySelector('.count'), empty = document.querySelector('.empty');
+const text = new Map(items.map((i) => [i, i.textContent.toLowerCase().replace(/’/g, "'")]));
+let type = '';
+
+function apply() {
+  const words = q.value.toLowerCase().replace(/’/g, "'").split(/\s+/).filter(Boolean);
+  let shown = 0;
+  for (const i of items) {
+    const ok = (!type || i.dataset.type === type) && words.every((w) => text.get(i).includes(w));
+    i.hidden = !ok; shown += ok;
+  }
+  for (const s of sections) s.hidden = !s.querySelector('.item:not([hidden])');
+  const on = !!(type || words.length);
+  document.body.classList.toggle('filtered', on);
+  for (const b of filters) b.setAttribute('aria-pressed', b.dataset.type === type);
+  count.textContent = on ? shown + ' of ' + items.length : items.length + ' resources';
+  empty.hidden = shown > 0;
+}
+const toResults = () => {
+  const main = document.querySelector('main'), bar = document.querySelector('.bar');
+  scrollTo({ top: main.offsetTop - bar.offsetHeight, behavior: 'instant' });
+};
+function reset() { q.value = ''; type = ''; apply(); }
+
+q.addEventListener('input', () => { apply(); toResults(); });
+for (const b of filters) b.onclick = () => { type = b.dataset.type; apply(); toResults(); };
+for (const b of $('[data-tag]')) b.onclick = () => { type = ''; q.value = b.dataset.tag; apply(); toResults(); };
+document.getElementById('reset').onclick = reset;
+// A link to something the current filter hides must still work.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  const target = a && document.getElementById(a.hash.slice(1));
+  if (target && (target.hidden || target.closest('[hidden]'))) reset();
+});
+const spy = () => {
+  const line = innerHeight * .4;
+  const now = sections.filter((s) => !s.hidden && s.getBoundingClientRect().top < line).pop();
+  for (const a of nav) a.classList.toggle('on', !!now && a.hash === '#' + now.id);
+};
+addEventListener('scroll', spy, { passive: true });
+apply(); spy();
+</script>
+</body>
+</html>
